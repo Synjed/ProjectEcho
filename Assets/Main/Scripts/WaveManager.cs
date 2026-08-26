@@ -10,6 +10,9 @@ public class WaveManager : MonoBehaviour
     static float[] radii =
         new float[MaxWaves];
 
+    static float[] strengths =
+        new float[MaxWaves];
+
     static int count;
 
     void LateUpdate()
@@ -34,7 +37,8 @@ public class WaveManager : MonoBehaviour
 
     public static void RegisterWave(
         Vector3 position,
-        float radius
+        float radius,
+        float strength
     )
     {
         if (
@@ -48,6 +52,9 @@ public class WaveManager : MonoBehaviour
 
         radii[count] =
             radius;
+
+        strengths[count] =
+            strength;
 
         count++;
     }
